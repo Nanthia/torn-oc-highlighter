@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "updated": "2026-11-28",
+  "ranges": {
+    "1": {
+      "min": 20,
+      "max": 70
+    },
+    "2": {
+      "min": 55,
+      "max": 80
+    }
+  },
+  "crimes": {
+    "first aid and abet": {
+      "name": "First Aid and Abet",
+      "level": null,
+      "roles": {}
+    },
+    "mob mentality": {
+      "name": "Mob Mentality",
+      "level": 1,
+      "roles": {}
+    },
+    "pet project": {
+      "name": "Pet Project",
+      "level": null,
+      "roles": {}
+    },
+    "disorderly conduct": {
+      "name": "Disorderly Conduct",
+      "level": null,
+      "roles": {}
+    },
+    "thou shalt not steal": {
+      "name": "Thou Shalt Not Steal",
+      "level": null,
+      "roles": {}
+    },
+    "cash me if you can": {
+      "name": "Cash Me If You Can",
+      "level": null,
+      "roles": {}
+    },
+    "best of the lot": {
+      "name": "Best of the Lot",
+      "level": null,
+      "roles": {}
+    },
+    "stacking the deck": {
+      "name": "Stacking the Deck",
+      "level": null,
+      "roles": {}
+    },
+    "lock stock": {
+      "name": "Lock Stock",
+      "level": null,
+      "roles": {}
+    },
+    "manifest cruelty": {
+      "name": "Manifest Cruelty",
+      "level": null,
+      "roles": {}
+    },
+    "ace in the hole": {
+      "name": "Ace in the Hole",
+      "level": null,
+      "roles": {}
+    },
+    "gone fission": {
+      "name": "Gone Fission",
+      "level": null,
+      "roles": {}
+    },
+    "hostile takeover": {
+      "name": "Hostile Takeover",
+      "level": null,
+      "roles": {}
+    },
+    "crane reaction": {
+      "name": "Crane Reaction",
+      "level": null,
+      "roles": {}
+    },
+    "smoke and wing mirrors": {
+      "name": "Smoke and Wing Mirrors",
+      "level": 3,
+      "roles": {
+        "car thief": 65,
+        "rest": 60
+      }
+    },
+    "market forces": {
+      "name": "Market Forces",
+      "level": 3,
+      "roles": {
+        "enforcer": 63,
+        "negotiator": 63,
+        "muscle": 63,
+        "rest": 60
+      }
+    },
+    "gaslight the way": {
+      "name": "Gaslight the Way",
+      "level": 3,
+      "roles": {
+        "rest": 60
+      }
+    },
+    "snow blind": {
+      "name": "Snow Blind",
+      "level": 4,
+      "roles": {
+        "hustler": 68,
+        "imitator": 65,
+        "rest": 60
+      }
+    },
+    "stage fright": {
+      "name": "Stage Fright",
+      "level": 4,
+      "roles": {
+        "sniper": 68,
+        "muscle": 65,
+        "rest": 60
+      }
+    },
+    "plucking the lotus petal": {
+      "name": "Plucking the Lotus Petal",
+      "level": 4,
+      "roles": {
+        "muscle": 68,
+        "robber 2": 65,
+        "rest": 60
+      }
+    },
+    "guardian angels": {
+      "name": "Guardian Angels",
+      "level": 5,
+      "roles": {
+        "rest": 65
+      }
+    },
+    "no reserve": {
+      "name": "No Reserve",
+      "level": 5,
+      "roles": {
+        "techie": 65,
+        "rest": 60
+      }
+    },
+    "honey trap": {
+      "name": "Honey Trap",
+      "level": 5,
+      "roles": {
+        "muscle 2": 67,
+        "muscle 1": 62,
+        "enforcer": 60,
+        "rest": 60
+      }
+    },
+    "counter offer": {
+      "name": "Counter Offer",
+      "level": 5,
+      "roles": {
+        "robber": 65,
+        "rest": 60
+      }
+    },
+    "leave no trace": {
+      "name": "Leave No Trace",
+      "level": 6,
+      "roles": {
+        "imitator": 68,
+        "rest": 60
+      }
+    },
+    "sneaky git grab": {
+      "name": "Sneaky Git Grab",
+      "level": 6,
+      "roles": {
+        "pickpocket": 68,
+        "rest": 60
+      }
+    },
+    "bidding war": {
+      "name": "Bidding War",
+      "level": 6,
+      "roles": {
+        "robber 3": 65,
+        "rest": 60
+      }
+    },
+    "dish it out": {
+      "name": "Dish It Out",
+      "level": 6,
+      "roles": {
+        "assassin": 68,
+        "muscle": 65,
+        "rest": 60
+      }
+    },
+    "window of opportunity": {
+      "name": "Window of Opportunity",
+      "level": 7,
+      "roles": {
+        "looter 2": 66,
+        "muscle 1": 65,
+        "rest": 60
+      }
+    },
+    "blast from the past": {
+      "name": "Blast from the Past",
+      "level": 7,
+      "roles": {
+        "muscle": 65,
+        "engineer": 65,
+        "picklock 2": 40,
+        "rest": 55
+      }
+    },
+    "cleared for takeoff": {
+      "name": "Cleared for Takeoff",
+      "level": 7,
+      "roles": {}
+    },
+    "ship happens": {
+      "name": "Ship Happens",
+      "level": 8,
+      "roles": {}
+    },
+    "break the bank": {
+      "name": "Break the Bank",
+      "level": 8,
+      "roles": {
+        "thief 2": 65,
+        "muscle 3": 65,
+        "robber": 58,
+        "muscle 1": 58,
+        "muscle 2": 58,
+        "thief 1": 55,
+        "rest": 55
+      }
+    },
+    "clinical precision": {
+      "name": "Clinical Precision",
+      "level": 8,
+      "roles": {
+        "imitator": 67,
+        "cleaner": 60,
+        "rest": 55
+      }
+    }
+  }
+}
