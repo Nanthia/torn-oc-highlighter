@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Torn OC Role Highlighter
 // @namespace    https://www.torn.com/
-// @version      3.3.0
+// @version      3.4.0
 // @description  OC helper: recommends the best open role by weight x CPR, checks your CPR against your faction's requirements (editable, remote-updatable), and lets you filter crimes by colour. Reads the page only - no Torn API key.
 // @updateURL    https://raw.githubusercontent.com/Nanthia/torn-oc-highlighter/main/torn-oc-role-highlighter.user.js
 // @downloadURL  https://raw.githubusercontent.com/Nanthia/torn-oc-highlighter/main/torn-oc-role-highlighter.user.js
@@ -29,7 +29,7 @@
   // Default remote config URL for everyone who installs this script.
   // Leave '' until you host the JSON file (see the Settings page for the format).
   // Users can also paste their own URL in Settings. The file can only change numbers - never code.
-  const REMOTE_CONFIG_URL = 'https://raw.githubusercontent.com/Nanthia/torn-oc-highlighter/main/config.json';
+  const REMOTE_CONFIG_URL = 'https://docs.google.com/spreadsheets/d/1LNl6VmWSFhL0-UYseGwlx1d0tfyTbO6nGm-KCEmPvcc/export?format=csv&gid=1606687988';
 
   /* ==================================================================
    * BUILT-IN FACTION REQUIREMENTS (the "current setup")
@@ -204,7 +204,7 @@
     try {
       if (typeof GM_xmlhttpRequest === 'function') {
         GM_xmlhttpRequest({
-          method: 'GET', url, timeout: 8000, headers: { Accept: 'application/json' },
+          method: 'GET', url, timeout: 8000, headers: { Accept: '*/*' },
           onload: (r) => (r.status >= 200 && r.status < 300 ? done(null, r.responseText) : done('HTTP ' + r.status)),
           onerror: () => done('network error'), ontimeout: () => done('timed out'),
         });
@@ -214,6 +214,39 @@
           .then((t) => done(null, t), (e) => done(String(e)));
       }
     } catch (e) { done(String(e)); }
+  }
+
+  // Google Sheet (CSV) -> same shape as config.json. Columns: crime, level, role, min.
+  // Rows with crime "_range" set the CPR range per level (level 1/2, role "min"/"max").
+  function parseCsv(text) {
+    const rows = []; let row = [], cell = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cell); cell = ''; }
+      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (ch !== '\r') cell += ch;
+    }
+    if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function csvToConfig(text) {
+    const out = { ranges: {}, crimes: {} };
+    parseCsv(text).slice(1).forEach((r) => {
+      const crime = (r[0] || '').trim(), level = (r[1] || '').trim(), role = (r[2] || '').trim(), min = (r[3] || '').trim();
+      if (!crime) return;
+      if (crime === '_range') {
+        const f = role.toLowerCase();
+        if ((f === 'min' || f === 'max') && min !== '') { out.ranges[level] = out.ranges[level] || {}; out.ranges[level][f] = Number(min); }
+        return;
+      }
+      const k = norm(crime);
+      const c = out.crimes[k] = out.crimes[k] || { name: crime, level: level || null, roles: {} };
+      if (level && !c.level) c.level = level;
+      if (role && min !== '') c.roles[role] = Number(min);
+    });
+    return out;
   }
 
   function loadRemote() {
@@ -226,7 +259,7 @@
       if (err) { remote = null; remoteStatus.state = 'error'; remoteStatus.msg = 'Could not load (' + err + ') - using the built-in numbers.'; }
       else {
         try {
-          const o = JSON.parse(text);
+          const o = /^\s*[{[]/.test(text) ? JSON.parse(text) : csvToConfig(text);
           const layer = cleanLayer(o);
           if (!Object.keys(layer.crimes).length && !Object.keys(layer.ranges).length) throw new Error('no usable data');
           remote = { ...layer, version: o.version != null ? String(o.version).slice(0, 20) : '', updated: o.updated ? String(o.updated).slice(0, 20) : '' };
