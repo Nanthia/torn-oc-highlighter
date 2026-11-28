@@ -9,3 +9,7 @@ Direct link: `https://raw.githubusercontent.com/Nanthia/torn-oc-highlighter/main
 **Faction numbers:** they live in a shared Google Sheet that the script reads every time the page loads, so editing the sheet updates everyone with no reinstall. Players can still override a number locally in the script's settings.
 
 To change a number: edit the sheet (columns `crime, level, role, min`; `rest` covers any role not listed). Changes can take a few minutes to reach players because Google caches the export. `config.json` in this repo is a backup of the same data.
+
+## Credits
+
+Built by Nanthia, with help from UnicornKitty.

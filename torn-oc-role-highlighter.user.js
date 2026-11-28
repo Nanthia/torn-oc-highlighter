@@ -1,7 +1,8 @@
 // ==UserScript==
 // @name         Torn OC Role Highlighter
 // @namespace    https://www.torn.com/
-// @version      3.4.0
+// @version      3.4.1
+// @author       Nanthia, with help from UnicornKitty
 // @description  OC helper: recommends the best open role by weight x CPR, checks your CPR against your faction's requirements (editable, remote-updatable), and lets you filter crimes by colour. Reads the page only - no Torn API key.
 // @updateURL    https://raw.githubusercontent.com/Nanthia/torn-oc-highlighter/main/torn-oc-role-highlighter.user.js
 // @downloadURL  https://raw.githubusercontent.com/Nanthia/torn-oc-highlighter/main/torn-oc-role-highlighter.user.js
